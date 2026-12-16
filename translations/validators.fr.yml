@@ -1,4 +1,7 @@
 app:
+    dealer:
+        search_url:
+            invalid: "L'URL doit commencer par http:// ou https:// et contenir {query}, remplacé par le nom du jeu."
     user:
         username:
             unique: Ce nom d'utilisateur est déjà utilisé.

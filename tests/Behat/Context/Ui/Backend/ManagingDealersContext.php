@@ -115,6 +115,14 @@ final class ManagingDealersContext implements Context
     }
 
     /**
+     * @When I specify its search URL as :searchUrl
+     */
+    public function iSpecifyItsSearchUrlAs(string $searchUrl): void
+    {
+        $this->updatePage->specifySearchUrl($searchUrl);
+    }
+
+    /**
      * @When I add it
      * @When I try to add it
      */
@@ -153,6 +161,27 @@ final class ManagingDealersContext implements Context
     public function iShouldBeNotifiedThatFileIsNotAValidImage()
     {
         Assert::same($this->createPage->getValidationMessage('image_file'), 'This file is not a valid image.');
+    }
+
+    /**
+     * @Then I should be notified that the search URL is invalid
+     */
+    public function iShouldBeNotifiedThatTheSearchUrlIsInvalid(): void
+    {
+        Assert::same(
+            $this->updatePage->getValidationMessage('search_url'),
+            'The URL must start with http:// or https:// and contain {query}, replaced by the name of the game.',
+        );
+    }
+
+    /**
+     * @Then /^(this dealer) should have the search URL "([^"]+)"$/
+     */
+    public function thisDealerShouldHaveTheSearchUrl(Dealer $dealer, string $searchUrl): void
+    {
+        $this->updatePage->open(['id' => $dealer->getId()]);
+
+        Assert::same($this->updatePage->getSearchUrl(), $searchUrl);
     }
 
     /**

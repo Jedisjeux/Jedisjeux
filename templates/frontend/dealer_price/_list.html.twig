@@ -1,46 +1,53 @@
 {% from 'macro/status.html.twig' import dealerPriceStatus as status %}
-{% import 'macro/image.html.twig' as images %}
+
+{% macro logo(dealer) %}
+    {% import 'macro/image.html.twig' as images %}
+    <span class="editorial-store-offer__logo">
+        {% if dealer.image %}
+            {{ images.render(dealer.image.webPath, 'small_height_fixed', dealer.name) }}
+        {% else %}
+            <span>{{ dealer.name|first }}</span>
+        {% endif %}
+    </span>
+{% endmacro %}
 
 {% set offer_count = dealer_prices.currentPageResults|length %}
 
-<section class="editorial-store-offers">
-    <div class="editorial-store-offers__heading">
-        <div>
-            <span class="editorial-store-offers__eyebrow">Comparer les prix</span>
-            <h3>{{ 'app.ui.in_stores'|trans }}</h3>
+{% if offer_count > 0 or dealer_searches is not empty %}
+    <section class="editorial-store-offers">
+        <div class="editorial-store-offers__heading">
+            <div>
+                <span class="editorial-store-offers__eyebrow">Comparer les prix</span>
+                <h3>{{ 'app.ui.in_stores'|trans }}</h3>
+            </div>
+            {% if offer_count > 0 %}
+                <span class="editorial-store-offers__count">{{ offer_count }} boutique{{ offer_count > 1 ? 's' : '' }}</span>
+            {% endif %}
         </div>
-        {% if offer_count > 0 %}
-            <span class="editorial-store-offers__count">{{ offer_count }} boutique{{ offer_count > 1 ? 's' : '' }}</span>
-        {% endif %}
-    </div>
 
-    <div class="editorial-store-offers__grid">
-        {% for dealer_price in dealer_prices %}
-            {% set dealer = dealer_price.dealer %}
-            <a href="{{ dealer_price.url }}" class="editorial-store-offer">
-                <span class="editorial-store-offer__logo">
-                    {% if dealer.image %}
-                        {{ images.render(dealer.image.webPath, 'small_height_fixed', dealer.name) }}
-                    {% else %}
-                        <span>{{ dealer.name|first }}</span>
-                    {% endif %}
-                </span>
-                <span class="editorial-store-offer__details">
-                    <strong>{{ dealer.name }}</strong>
-                    {{ status(dealer_price) }}
-                </span>
-                <strong class="editorial-store-offer__price">{{ (dealer_price.price/100)|format_currency('EUR') }}</strong>
-                <span class="editorial-store-offer__arrow" aria-hidden="true">→</span>
-            </a>
-        {% endfor %}
+        <div class="editorial-store-offers__grid">
+            {% for dealer_search in dealer_searches %}
+                <a href="{{ dealer_search.url }}" class="editorial-store-offer" target="_blank" rel="noopener">
+                    {{ _self.logo(dealer_search.dealer) }}
+                    <span class="editorial-store-offer__details">
+                        <strong>{{ dealer_search.dealer.name }}</strong>
+                        <span class="editorial-store-offer__note">{{ 'app.ui.compare_store_prices'|trans }}</span>
+                    </span>
+                    <span class="editorial-store-offer__arrow" aria-hidden="true">→</span>
+                </a>
+            {% endfor %}
 
-        <a href="https://www.promosjeuxdesociete.com/?search={{ productName|url_encode }}" class="editorial-store-offer" target="_blank" rel="noopener">
-            <span class="editorial-store-offer__logo"><span>€</span></span>
-            <span class="editorial-store-offer__details">
-                <strong>Promos Jeux de Société</strong>
-                <span class="editorial-store-offer__note">{{ 'app.ui.compare_store_prices'|trans }}</span>
-            </span>
-            <span class="editorial-store-offer__arrow" aria-hidden="true">→</span>
-        </a>
-    </div>
-</section>
+            {% for dealer_price in dealer_prices %}
+                <a href="{{ dealer_price.url }}" class="editorial-store-offer" target="_blank" rel="noopener">
+                    {{ _self.logo(dealer_price.dealer) }}
+                    <span class="editorial-store-offer__details">
+                        <strong>{{ dealer_price.dealer.name }}</strong>
+                        {{ status(dealer_price) }}
+                    </span>
+                    <strong class="editorial-store-offer__price">{{ (dealer_price.price/100)|format_currency('EUR') }}</strong>
+                    <span class="editorial-store-offer__arrow" aria-hidden="true">→</span>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}

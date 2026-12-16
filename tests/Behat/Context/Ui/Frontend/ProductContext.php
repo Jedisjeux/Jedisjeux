@@ -118,6 +118,14 @@ class ProductContext implements Context
     }
 
     /**
+     * @Then I should see a link to search this product on :dealerName to :url
+     */
+    public function iShouldSeeALinkToSearchThisProductOn(string $dealerName, string $url): void
+    {
+        Assert::same($this->showPage->getStoreSearchUrl($dealerName), $url);
+    }
+
+    /**
      * @Then I should see the product name :name
      */
     public function iShouldSeeProductName($name)

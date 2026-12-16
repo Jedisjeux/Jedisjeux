@@ -339,6 +339,8 @@ sylius:
         register: Inscription
         save_positions: 'Enregistrer les positions'
         search_products: Chercher un jeu
+        search_url: URL de recherche
+        search_url_help: "Lien vers la recherche de la boutique, affiché sur toutes les fiches de jeux. {query} est remplacé par le nom du jeu, ex. https://www.example.com/?search={query}"
         select_products: 'Sélectionner les jeux'
         show: Voir
         yes_label: Oui

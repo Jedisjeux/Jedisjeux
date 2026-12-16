@@ -1,0 +1,15 @@
+default:
+    suites:
+        ui_viewing_product_store_searches:
+            contexts:
+                - App\Tests\Behat\Context\Hook\DoctrineORMContext
+
+                - App\Tests\Behat\Context\Transform\ProductContext
+                - App\Tests\Behat\Context\Transform\SharedStorageContext
+
+                - App\Tests\Behat\Context\Setup\DealerContext
+                - App\Tests\Behat\Context\Setup\ProductContext
+
+                - App\Tests\Behat\Context\Ui\Frontend\ProductContext
+            filters:
+                tags: "@viewing_product_store_searches&&@ui"

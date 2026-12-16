@@ -11,6 +11,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Dealer;
 use Pagerfanta\PagerfantaInterface;
 use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
 
@@ -46,5 +47,17 @@ class DealerRepository extends EntityRepository
         $this->applySorting($queryBuilder, $sorting);
 
         return $this->getPaginator($queryBuilder);
+    }
+
+    /**
+     * @return Dealer[]
+     */
+    public function findWithSearchUrl(): array
+    {
+        return $this->createQueryBuilder('o')
+            ->andWhere('o.searchUrl IS NOT NULL')
+            ->addOrderBy('o.name', 'asc')
+            ->getQuery()
+            ->getResult();
     }
 }
