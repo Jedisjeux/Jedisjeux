@@ -238,6 +238,8 @@ app:
         review_articles: Tests de jeu
         rules_rating: Note des règles
         score: Score
+        search_url: URL de recherche
+        search_url_help: "Lien vers la recherche de la boutique, affiché sur toutes les fiches de jeux. {query} est remplacé par le nom du jeu, ex. https://www.example.com/?search={query}"
         see_later: A regarder plus tard
         select_people: Sélectionner les personnes
         short_description: Description courte
@@ -339,8 +341,6 @@ sylius:
         register: Inscription
         save_positions: 'Enregistrer les positions'
         search_products: Chercher un jeu
-        search_url: URL de recherche
-        search_url_help: "Lien vers la recherche de la boutique, affiché sur toutes les fiches de jeux. {query} est remplacé par le nom du jeu, ex. https://www.example.com/?search={query}"
         select_products: 'Sélectionner les jeux'
         show: Voir
         yes_label: Oui
