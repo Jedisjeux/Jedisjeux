@@ -39,6 +39,7 @@ class DealerFixture extends AbstractResourceFixture
             ->children()
                 ->scalarNode('code')->cannotBeEmpty()->end()
                 ->scalarNode('name')->cannotBeEmpty()->end()
+                ->scalarNode('search_url')->end()
                 ->scalarNode('image')->cannotBeEmpty()->end()
         ;
     }

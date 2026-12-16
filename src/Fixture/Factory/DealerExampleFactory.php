@@ -57,6 +57,7 @@ class DealerExampleFactory extends AbstractExampleFactory implements ExampleFact
         $dealer = $this->dealerFactory->createNew();
         $dealer->setCode($options['code']);
         $dealer->setName($options['name']);
+        $dealer->setSearchUrl($options['search_url']);
 
         if (null !== $options['image']) {
             $this->createImage($dealer, $options);
@@ -90,6 +91,9 @@ class DealerExampleFactory extends AbstractExampleFactory implements ExampleFact
             ->setDefault('code', function (Options $options): string {
                 return StringInflector::nameToCode($options['name']);
             })
+
+            ->setDefault('search_url', null)
+            ->setAllowedTypes('search_url', ['null', 'string'])
 
             ->setDefault('image', LazyOption::randomOneImageOrNull(
                 __DIR__.'/../../../tests/Resources/fixtures/dealers', 80

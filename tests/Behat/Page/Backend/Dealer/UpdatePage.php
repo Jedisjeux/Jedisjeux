@@ -41,6 +41,16 @@ class UpdatePage extends AbstractUpdatePage
         $imageForm->find('css', 'input[type="file"]')->attachFile($filesPath.$path);
     }
 
+    public function specifySearchUrl(?string $searchUrl): void
+    {
+        $this->getElement('search_url')->setValue($searchUrl);
+    }
+
+    public function getSearchUrl(): string
+    {
+        return (string) $this->getElement('search_url')->getValue();
+    }
+
     /**
      * @return bool
      *
@@ -61,6 +71,7 @@ class UpdatePage extends AbstractUpdatePage
     {
         return array_merge(parent::getDefinedElements(), [
             'image' => '#app_dealer_image',
+            'search_url' => '#app_dealer_searchUrl',
         ]);
     }
 }

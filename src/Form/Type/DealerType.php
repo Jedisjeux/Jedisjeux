@@ -38,6 +38,11 @@ class DealerType extends AbstractType
             ->add('name', TextType::class, [
                 'label' => 'sylius.ui.name',
             ])
+            ->add('searchUrl', TextType::class, [
+                'label' => 'app.ui.search_url',
+                'help' => 'app.ui.search_url_help',
+                'required' => false,
+            ])
             ->add('image', DealerImageType::class, [
                 'label' => false,
                 'required' => false,

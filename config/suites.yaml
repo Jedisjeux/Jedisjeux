@@ -49,6 +49,7 @@ imports:
     - suites/ui/product/viewing_product_articles.yml
     - suites/ui/product/viewing_product_game_plays.yml
     - suites/ui/product/viewing_product_reviews.yml
+    - suites/ui/product/viewing_product_store_searches.yml
     - suites/ui/product/viewing_product_videos.yml
     - suites/ui/product/viewing_product_files.yml
     - suites/ui/product/viewing_products.yml

@@ -59,4 +59,20 @@ class DealerContext implements Context
         $this->dealerRepository->add($dealer);
         $this->sharedStorage->set('dealer', $dealer);
     }
+
+    /**
+     * @Given there is dealer :name with search URL :searchUrl
+     */
+    public function thereIsDealerWithSearchUrl(string $name, string $searchUrl): void
+    {
+        /** @var Dealer $dealer */
+        $dealer = $this->dealerFactory->create([
+            'name' => $name,
+            'search_url' => $searchUrl,
+            'image' => null,
+        ]);
+
+        $this->dealerRepository->add($dealer);
+        $this->sharedStorage->set('dealer', $dealer);
+    }
 }

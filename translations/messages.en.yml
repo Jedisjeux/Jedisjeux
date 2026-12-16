@@ -37,6 +37,7 @@ app:
         comment: Comment
         comments: Comments
         comment.choice: "{0} There are no comments |{1} There is one comment |] 1, Inf] There are %count% comments"
+        compare_store_prices: See store prices
         contact: Contact
         contact_request: Contact request
         contact_requests: Contact requests
@@ -237,6 +238,8 @@ app:
         review_articles: Review articles
         rules_rating: Rules rating
         score: Score
+        search_url: Search URL
+        search_url_help: "Link to the store's search, shown on every game page. {query} is replaced by the name of the game, e.g. https://www.example.com/?search={query}"
         see_later: See later
         select_people: Select people
         short_description: Short description

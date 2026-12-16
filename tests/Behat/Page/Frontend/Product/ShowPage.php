@@ -218,6 +218,13 @@ class ShowPage extends SymfonyPage
         return null !== $this->getElement('videos')->find('css', sprintf('.lead:contains("%s")', $title));
     }
 
+    public function getStoreSearchUrl(string $dealerName): ?string
+    {
+        $link = $this->getElement('store_search', ['%dealer-name%' => $dealerName]);
+
+        return $link->getAttribute('href');
+    }
+
     public function hasAssociation(string $productAssociationName): bool
     {
         return $this->hasElement('association', ['%association-name%' => $productAssociationName]);
@@ -250,6 +257,7 @@ class ShowPage extends SymfonyPage
             'name' => '.editorial-game-details h1',
             'publishers' => '#product-publishers',
             'reviews' => '#reviews',
+            'store_search' => '.editorial-store-offers a:contains("%dealer-name%")',
             'themes' => '#product-themes',
             'variants' => '#product-variants',
             'videos' => '#videos',

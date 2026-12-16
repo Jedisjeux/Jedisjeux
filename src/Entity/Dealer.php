@@ -64,6 +64,14 @@ class Dealer implements ResourceInterface
     private $name;
 
     /**
+     * Search page of the dealer, with a {query} placeholder replaced by the name of the game.
+     */
+    #[ORM\Column(type: 'string', nullable: true)]
+    #[Assert\Length(max: 255)]
+    #[Assert\Regex(pattern: '~^https?://\S*\{query\}\S*$~', message: 'app.dealer.search_url.invalid')]
+    private ?string $searchUrl = null;
+
+    /**
      * @var DealerImage
      */
     #[ORM\OneToOne(targetEntity: DealerImage::class, cascade: ['persist'])]
@@ -118,6 +126,25 @@ class Dealer implements ResourceInterface
     public function setName(?string $name): void
     {
         $this->name = $name;
+    }
+
+    public function getSearchUrl(): ?string
+    {
+        return $this->searchUrl;
+    }
+
+    public function setSearchUrl(?string $searchUrl): void
+    {
+        $this->searchUrl = $searchUrl;
+    }
+
+    public function getSearchUrlFor(string $query): ?string
+    {
+        if (null === $this->searchUrl) {
+            return null;
+        }
+
+        return str_replace('{query}', rawurlencode($query), $this->searchUrl);
     }
 
     public function getImage(): ?DealerImage

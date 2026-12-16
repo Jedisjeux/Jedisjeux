@@ -37,6 +37,7 @@ app:
         comment: Commentaire
         comments: Commentaires
         comment.choice: "{0} Il n'y a aucun commentaire |{1} Il y a 1 commentaire |] 1, Inf] Il y a %count% commentaires"
+        compare_store_prices: Voir les prix des boutiques
         contact: Contact
         contact_request: Demande de contact
         contact_requests: Demandes de contact
@@ -338,6 +339,8 @@ sylius:
         register: Inscription
         save_positions: 'Enregistrer les positions'
         search_products: Chercher un jeu
+        search_url: URL de recherche
+        search_url_help: "Lien vers la recherche de la boutique, affiché sur toutes les fiches de jeux. {query} est remplacé par le nom du jeu, ex. https://www.example.com/?search={query}"
         select_products: 'Sélectionner les jeux'
         show: Voir
         yes_label: Oui
