@@ -37,6 +37,7 @@ app:
         comment: Comment
         comments: Comments
         comment.choice: "{0} There are no comments |{1} There is one comment |] 1, Inf] There are %count% comments"
+        compare_store_prices: See store prices
         contact: Contact
         contact_request: Contact request
         contact_requests: Contact requests

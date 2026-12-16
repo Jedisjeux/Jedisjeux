@@ -325,6 +325,7 @@ body { color: var(--ed-text); background: var(--editorial-page); font-family: 'R
 .editorial-store-offer__details { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
 .editorial-store-offer__details > strong { overflow: hidden; max-width: 100%; color: var(--ed-ink); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .editorial-store-offer__details .badge { font-size: 9px; font-weight: 500; }
+.editorial-store-offer__details .editorial-store-offer__note { color: var(--ed-muted); font-size: 11px; line-height: 1.3; }
 .editorial-store-offer__price { color: var(--ed-ink); font: 700 17px 'PT Serif',Georgia,serif; white-space: nowrap; }
 .editorial-store-offer__arrow { color: var(--ed-accent); font-size: 18px; }
 /* Public game catalogue */

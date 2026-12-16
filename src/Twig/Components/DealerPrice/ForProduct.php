@@ -21,12 +21,14 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 
 /**
- * Store offers of a game, shown in the sidebar of its page.
+ * Store offers of a game and a link to compare its prices, shown in the sidebar of its page.
  */
 #[AsTwigComponent(name: 'DealerPrice:ForProduct', template: 'frontend/dealer_price/_list.html.twig')]
 final class ForProduct
 {
     public int $productId;
+
+    public string $productName;
 
     public int $count = 4;
 
